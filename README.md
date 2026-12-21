@@ -9,7 +9,7 @@ Compared with the original One Dark theme, Sefin One Dark has a slightly darker 
 
 I actively maintain the theme. Check the [changelog](CHANGELOG.md) to see what's new in each release.
 
-![Kotlin code in IntelliJ IDEA with Sefin One Dark Vivid Islands](docs/screenshots/vivid-islands.png)
+![Code in the editor with the Sefin One Dark theme](https://github.com/user-attachments/assets/0928bbf2-3540-4b77-a2ee-8ad85cde3e55)
 
 ## Available Themes
 
