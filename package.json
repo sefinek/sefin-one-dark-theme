@@ -14,13 +14,13 @@
   "author": "Sefinek",
   "type": "module",
   "scripts": {
-    "build": ".\\gradlew buildPlugin",
+    "build": "node scripts/gradle.js buildPlugin",
     "generate:vivid": "node scripts/create-vivid-variants.js",
-    "ide": ".\\gradlew runIde",
+    "ide": "node scripts/gradle.js runIde",
     "m": "ncu -u && npm install && npm update",
     "pull": "git pull origin main",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "verify": ".\\gradlew verifyPlugin"
+    "test": "node scripts/validate-themes.js && node scripts/create-vivid-variants.js --check",
+    "verify": "node scripts/gradle.js verifyPlugin"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

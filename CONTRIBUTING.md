@@ -1,5 +1,17 @@
 # Contributing
 
+## Validate the themes
+
+With Node.js and JDK 21 installed, run the following command from the repository root.
+
+```bash
+npm test
+```
+
+The checks validate theme JSON, editor scheme XML, plugin registrations, and generated Vivid variants. They run without installing npm packages or launching an IDE.
+
+Edit the base themes and their editor schemes in `src/main/resources`. Regenerate the Vivid variants with `npm run generate:vivid`, then run `npm test` again.
+
 ## Build the plugin
 You can build the plugin with:
 ```bash

@@ -72,10 +72,6 @@ changelog {
 }
 
 tasks {
-    processResources {
-        from("CHANGELOG.md")
-    }
-
     wrapper {
         gradleVersion = providers.gradleProperty("gradleVersion").get()
     }

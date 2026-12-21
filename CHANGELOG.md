@@ -2,8 +2,9 @@
 
 ## [1.1.6]
 
+- Fixed inline code formatting in the What's New dialog.
 - Clarified the installation steps for Islands themes and added a comparison of all four theme variants to the README.
-- Switched the release workflow from `softprops/action-gh-release` to the GitHub CLI.
+- Switched the release workflow to the GitHub CLI and added a SHA-256 checksum for the plugin ZIP.
 - Updated Gradle to 9.9.4, Kotlin to 2.5.0, the target platform to IntelliJ IDEA 2026.3.2, and `globals` to 17.15.1.
 - Other minor quality improvements.
 

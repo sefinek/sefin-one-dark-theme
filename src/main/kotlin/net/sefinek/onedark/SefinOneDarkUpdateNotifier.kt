@@ -1,12 +1,12 @@
 package net.sefinek.onedark
 
 import com.intellij.ide.BrowserUtil
-import com.intellij.ide.plugins.PluginManagerCore
 import com.intellij.ide.util.PropertiesComponent
 import com.intellij.notification.NotificationAction
 import com.intellij.notification.NotificationGroupManager
 import com.intellij.notification.NotificationType
-import com.intellij.openapi.extensions.PluginId
+import com.intellij.openapi.extensions.PluginAware
+import com.intellij.openapi.extensions.PluginDescriptor
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.startup.ProjectActivity
 import com.intellij.openapi.ui.DialogWrapper
@@ -18,14 +18,19 @@ import javax.swing.JComponent
 import javax.swing.JEditorPane
 import javax.swing.JScrollPane
 
-private const val PLUGIN_ID = "net.sefinek.one-dark-theme"
 private const val REPOSITORY_URL = "https://github.com/sefinek/sefin-one-dark-theme"
 private const val VERSION_PROPERTY = "net.sefinek.one-dark-theme.lastShownVersion"
 private const val UPDATES_GROUP_ID = "Sefin One Dark Theme Updates"
 
-class SefinOneDarkUpdateNotifier : ProjectActivity {
+class SefinOneDarkUpdateNotifier : ProjectActivity, PluginAware {
+    private lateinit var plugin: PluginDescriptor
+
+    override fun setPluginDescriptor(pluginDescriptor: PluginDescriptor) {
+        plugin = pluginDescriptor
+    }
+
     override suspend fun execute(project: Project) {
-        val currentVersion = PluginManagerCore.getPlugin(PluginId.getId(PLUGIN_ID))?.version ?: return
+        val currentVersion = plugin.version ?: return
         val properties = PropertiesComponent.getInstance()
         val previousVersion = properties.getValue(VERSION_PROPERTY)
 
@@ -44,16 +49,16 @@ class SefinOneDarkUpdateNotifier : ProjectActivity {
                 "The theme has been updated from $previousVersion to $currentVersion."
             }
 
-        val changelogItems = if (isFirstInstall) emptyList() else getChangelogItemsForVersion(currentVersion)
+        val changeNotes = if (isFirstInstall) null else plugin.changeNotes
 
         NotificationGroupManager.getInstance()
             .getNotificationGroup(UPDATES_GROUP_ID)
             .createNotification(title, content, NotificationType.INFORMATION)
             .apply {
-                if (changelogItems.isNotEmpty()) {
+                if (!changeNotes.isNullOrBlank()) {
                     addAction(
                         NotificationAction.createSimple("Show changelog") {
-                            ChangelogDialog(project, changelogItems).show()
+                            ChangelogDialog(project, changeNotes).show()
                         },
                     )
                 }
@@ -67,39 +72,7 @@ class SefinOneDarkUpdateNotifier : ProjectActivity {
             .notify(project)
     }
 
-    private fun getChangelogItemsForVersion(version: String): List<String> {
-        val changelog =
-            javaClass.getResourceAsStream("/CHANGELOG.md")
-                ?.bufferedReader()
-                ?.use { it.readText() }
-                ?: return emptyList()
-
-        val header = "## [$version]"
-        val headerIndex = changelog.indexOf(header)
-        if (headerIndex < 0) {
-            return emptyList()
-        }
-
-        val sectionStart = changelog.indexOf('\n', headerIndex).takeIf { it >= 0 }?.plus(1) ?: return emptyList()
-        val sectionEnd = changelog.indexOf("\n## ", sectionStart).takeIf { it >= 0 } ?: changelog.length
-
-        return changelog
-            .substring(sectionStart, sectionEnd)
-            .lineSequence()
-            .map { it.trim() }
-            .filter { it.startsWith("- ") }
-            .map { it.removePrefix("- ").trim() }
-            .toList()
-    }
-
-    private class ChangelogDialog(project: Project, changelogItems: List<String>) : DialogWrapper(project) {
-        private val changelogHtml =
-            changelogItems.joinToString(
-                prefix = "<html><body><ul>",
-                separator = "",
-                postfix = "</ul></body></html>",
-            ) { "<li>${it.escapeHtml()}</li>" }
-
+    private class ChangelogDialog(project: Project, private val changeNotes: String) : DialogWrapper(project) {
         init {
             title = "What's New in Sefin One Dark"
             init()
@@ -107,7 +80,7 @@ class SefinOneDarkUpdateNotifier : ProjectActivity {
 
         override fun createCenterPanel(): JComponent =
             JScrollPane(
-                JEditorPane("text/html", changelogHtml).apply {
+                JEditorPane("text/html", changeNotes).apply {
                     isEditable = false
                     isOpaque = false
                     font = UIUtil.getLabelFont()
@@ -124,8 +97,3 @@ class SefinOneDarkUpdateNotifier : ProjectActivity {
         override fun createActions(): Array<Action> = arrayOf(okAction)
     }
 }
-
-private fun String.escapeHtml(): String =
-    replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")

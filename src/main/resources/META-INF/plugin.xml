@@ -8,31 +8,31 @@
 
     <description><![CDATA[
         <p>
-            A polished One Dark-inspired theme for JetBrains IDEs, actively developed and maintained.
-        </p>
-        <p>
-            The theme preserves the familiar One Dark feel while adding a refined color palette, improved interface readability, and a more consistent IDE appearance.
-            Its darker, cooler palette works well during long coding sessions, especially on OLED and QD-OLED displays.
+            Sefin One Dark is a theme for JetBrains IDEs inspired by One Dark.
+            It has a slightly darker editor background and a cooler palette with less yellow.
+            I think it looks especially good on OLED and QD-OLED displays.
         </p>
         <h3>Available themes</h3>
         <ul>
-            <li>Sefin One Dark</li>
-            <li>Sefin One Dark Vivid</li>
-            <li>Sefin One Dark Islands</li>
-            <li>Sefin One Dark Vivid Islands</li>
+            <li><b>Sefin One Dark</b> uses a muted color palette.</li>
+            <li><b>Sefin One Dark Vivid</b> adds brighter shades of red, green, turquoise, and purple.</li>
+            <li><b>Sefin One Dark Islands</b> pairs the default palette with the distinct panels of the Islands UI.</li>
+            <li><b>Sefin One Dark Vivid Islands</b> combines the Vivid palette with the Islands UI.</li>
         </ul>
+        <h3>Getting started</h3>
+        <p>
+            Select a theme under <b>Settings &gt; Appearance &amp; Behavior &gt; Appearance</b>.
+            For either Islands variant, turn on <b>Settings &gt; Advanced Settings &gt; Enable Islands UI for custom themes</b>
+            and restart your IDE.
+        </p>
         <h3>Recommended setup</h3>
-        <ol>
-            <li>Try <b>Sefin One Dark Vivid Islands</b>, then turn on <b>Settings > Advanced Settings > Enable Islands UI for custom themes</b>.</li>
+        <p>My top pick is <b>Sefin One Dark Vivid Islands</b>.</p>
+        <ul>
             <li>Turn off <b>Smooth Scrolling</b>.</li>
             <li>Turn on <b>Compact mode</b>.</li>
-            <li>Turn off <b>Settings > Editor > General > Appearance > Show hard wrap and visual guides</b>.</li>
-        </ol>
-        <p>
-            After installation, select the theme in <b>Settings > Appearance & Behavior > Appearance</b>.<br>
-            For Islands variants, turn on <b>Settings > Advanced Settings > Enable Islands UI for custom themes</b>.<br>
-            Visit the project repository to learn more.
-        </p>
+            <li>Turn off <b>Settings &gt; Editor &gt; General &gt; Appearance &gt; Show hard wrap and visual guides</b>.</li>
+            <li>Install <a href="https://plugins.jetbrains.com/plugin/10044-atom-material-icons">Atom Material Icons</a>.</li>
+        </ul>
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>

@@ -9,16 +9,16 @@ Compared with the original One Dark theme, Sefin One Dark has a slightly darker 
 
 I actively maintain the theme. Check the [changelog](CHANGELOG.md) to see what's new in each release.
 
-![Code in the editor with the Sefin One Dark theme](https://github.com/user-attachments/assets/0928bbf2-3540-4b77-a2ee-8ad85cde3e55)
+![Kotlin code in IntelliJ IDEA with Sefin One Dark Vivid Islands](docs/screenshots/vivid-islands.png)
 
 ## Available Themes
 
-| Theme | Description |
-| --- | --- |
-| **Sefin One Dark** | The default theme with a muted color palette. |
-| **Sefin One Dark Vivid** | More vibrant shades of red, green, turquoise, and purple. |
-| **Sefin One Dark Islands** | The default palette with the distinct panels of the Islands UI. |
-| **Sefin One Dark Vivid Islands** | The Vivid palette paired with the Islands UI. |
+| Theme | Description | Preview |
+| --- | --- | --- |
+| **Sefin One Dark** | The default theme with a muted color palette. | [Default](docs/screenshots/default.png) |
+| **Sefin One Dark Vivid** | More vibrant shades of red, green, turquoise, and purple. | [Vivid](docs/screenshots/vivid.png) |
+| **Sefin One Dark Islands** | The default palette with the distinct panels of the Islands UI. | [Islands](docs/screenshots/islands.png) |
+| **Sefin One Dark Vivid Islands** | The Vivid palette paired with the Islands UI. | [Vivid Islands](docs/screenshots/vivid-islands.png) |
 
 ## Installation
 

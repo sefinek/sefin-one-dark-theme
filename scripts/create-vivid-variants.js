@@ -10,6 +10,8 @@ const COLOR_MAP = {
 	'#C678DD': '#D55FDE', // purple
 };
 
+const check = process.argv.includes('--check');
+
 async function createVividVariant(inputPath, outputPath) {
 	let content = await readFile(new URL(`../src/main/resources/${inputPath}`, import.meta.url), 'utf8');
 
@@ -26,10 +28,12 @@ async function createVividVariant(inputPath, outputPath) {
 	content = content.replaceAll('name="Sefin One Dark"', 'name="Sefin One Dark Vivid"');
 	content = content.replaceAll('name="Sefin One Dark Islands"', 'name="Sefin One Dark Vivid Islands"');
 
-	await writeFile(
-		new URL(`../src/main/resources/${outputPath}`, import.meta.url),
-		content
-	);
+	const output = new URL(`../src/main/resources/${outputPath}`, import.meta.url);
+	if (!check) return writeFile(output, content);
+
+	if (await readFile(output, 'utf8') !== content) {
+		throw new Error(`${outputPath} is out of date. Run npm run generate:vivid.`);
+	}
 }
 
 const themes = [
