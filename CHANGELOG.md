@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.6]
+
+- Clarified the installation steps for Islands themes and added a comparison of all four theme variants to the README.
+- Switched the release workflow from `softprops/action-gh-release` to the GitHub CLI.
+- Updated Gradle to 9.9.4, Kotlin to 2.5.0, the target platform to IntelliJ IDEA 2026.3.2, and `globals` to 17.15.1.
+- Other minor quality improvements.
+
 ## [1.1.5]
 
 - Fixed the update notification, which was never shown because the plugin version could not be read from the jar manifest.
@@ -47,6 +54,7 @@
 - Refreshed `pluginIcon.svg` with a cleaner, more modern version of the existing atom icon.
 - Updated dependencies and minor project fixes.
 
+[1.1.6]: https://github.com/sefinek/sefin-one-dark-theme/compare/v1.1.5...v1.1.6
 [1.1.5]: https://github.com/sefinek/sefin-one-dark-theme/compare/v1.1.4...v1.1.5
 [1.1.4]: https://github.com/sefinek/sefin-one-dark-theme/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/sefinek/sefin-one-dark-theme/compare/v1.1.2...v1.1.3
